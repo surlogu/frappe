@@ -1494,9 +1494,35 @@ frappe.views.QueryReport = class QueryReport extends frappe.views.BaseList {
 
 					open_url_post(frappe.request.url, args);
 				}
+<<<<<<< HEAD
 			},
 			__("Export Report: {0}", [this.report_name]),
 			__("Download")
+=======
+
+				const visible_idx = this.datatable.bodyRenderer.visibleRowIndices;
+				// data.length will be +1 if add total row is enabled.
+				if (this.report_doc.add_total_row) {
+					visible_idx.push(visible_idx.length);
+				}
+
+				const args = {
+					cmd: "frappe.desk.query_report.export_query",
+					report_name: this.report_name,
+					custom_columns: this.custom_columns.length ? this.custom_columns : [],
+					file_format_type: file_format,
+					filters: filters,
+					visible_idx,
+					csv_delimiter,
+					csv_quoting,
+					include_indentation,
+				};
+
+				open_url_post(frappe.request.url, args);
+
+				this.export_dialog.hide();
+			}
+>>>>>>> e6d8912ec5 (perf: Faster report exporting logic (#21415))
 		);
 	}
 
